@@ -996,12 +996,26 @@ textarea:focus {
   margin-bottom: 16px;
 }
 
+.user-identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+#deliveryLogo {
+  flex: none;
+  height: 34px;
+  width: auto;
+}
+
 #userInfo {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 26px;
   font-weight: 700;
   letter-spacing: -1px;
   line-height: 1;
+  overflow-wrap: anywhere;
 }
 
 .hub-btn {
@@ -3330,6 +3344,13 @@ html {
 
   #userInfo {
     font-size: 24px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #deliveryLogo {
+    height: 24px;
   }
 
   .admin-dashboard {
