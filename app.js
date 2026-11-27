@@ -3883,7 +3883,7 @@ document
 
 document
   .getElementById('hubBtn')
-  .addEventListener('click', () => {
+  ?.addEventListener('click', () => {
     window.location.href = HUB_URL;
   });
 
