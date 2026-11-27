@@ -2,7 +2,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbwI9PjMLd8zEZ671MHvRwUu
 const HUB_API_URL = 'https://script.google.com/macros/s/AKfycbyAHpUfM1RrPJbamCVcc5rGhUgRKoLRKSULBGnCNGLyCSaFU5lp7SX2Ge1Wwv9YEV5-Sg/exec';
 const SHARED_AUTH_TOKEN_KEY = 'tools501_google_id_token';
 const HUB_URL = '/hub/';
-const APP_VERSION = '1.3.0';
+const APP_VERSION = '1.3.1';
 const TWO_FACTOR_CHECK_ENABLED = false;
 
 let authToken = null;
@@ -546,6 +546,8 @@ function setSharedAuthToken(token) {
 
 function clearSharedAuthToken() {
 
+  setDeliveryBranding();
+
   try {
     localStorage.removeItem(SHARED_AUTH_TOKEN_KEY);
   } catch (e) {
@@ -556,6 +558,26 @@ function clearSharedAuthToken() {
     sessionStorage.removeItem(SHARED_AUTH_TOKEN_KEY);
   } catch (e) {
     console.error(e);
+  }
+}
+
+function setDeliveryBranding({ logoUrl, faviconUrl } = {}) {
+
+  const logo = document.getElementById('deliveryLogo');
+  const favicon = document.getElementById('deliveryFavicon');
+
+  if (logo) {
+    logo.hidden = !logoUrl;
+    if (logoUrl) {
+      logo.onerror = () => { logo.hidden = true; };
+      logo.src = logoUrl;
+    } else {
+      logo.removeAttribute('src');
+    }
+  }
+
+  if (favicon) {
+    favicon.href = faviconUrl || 'icons/icon-192.png';
   }
 }
 
@@ -850,8 +872,13 @@ async function authenticateWithToken(
 
   startSessionTimer(authToken);
 
-  document.getElementById('userInfo')
-    .innerText = currentUser.name;
+  const userInfo = document.getElementById('userInfo');
+  userInfo.innerText = currentUser.name;
+  userInfo.title = currentUser.name;
+
+  if (authToken === token && !sessionExpired) {
+    setDeliveryBranding(result.data.branding);
+  }
 
   try {
     applyShipmentOptions(result.data.options);
