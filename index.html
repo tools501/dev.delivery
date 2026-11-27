@@ -14,6 +14,7 @@
 
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link id="deliveryFavicon" rel="icon" type="image/png" href="icons/icon-192.png">
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -132,7 +133,10 @@
 
       <div class="topbar">
 
-        <div id="userInfo"></div>
+        <div class="user-identity">
+          <img id="deliveryLogo" width="60" height="72" alt="" hidden>
+          <div id="userInfo"></div>
+        </div>
 
         <!-- Hub is temporarily hidden; uncomment the button to restore it.
         <button id="hubBtn" class="hub-btn">
