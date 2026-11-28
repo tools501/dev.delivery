@@ -2051,9 +2051,21 @@ textarea:focus {
   margin-bottom: 8px;
 }
 
-.delivery-calendar-dialog-header h2 {
+.delivery-calendar-dialog-heading {
+  display: flex;
   flex: 1;
   min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+#deliveryCalendarLogo {
+  flex: none;
+  height: 24px;
+  width: auto;
+}
+
+.delivery-calendar-dialog-heading h2 {
   margin: 0;
   font-size: 16px;
   overflow-wrap: anywhere;
