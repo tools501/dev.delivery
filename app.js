@@ -563,10 +563,12 @@ function clearSharedAuthToken() {
 
 function setDeliveryBranding({ logoUrl, faviconUrl } = {}) {
 
-  const logo = document.getElementById('deliveryLogo');
   const favicon = document.getElementById('deliveryFavicon');
 
-  if (logo) {
+  for (const id of ['deliveryLogo', 'deliveryCalendarLogo']) {
+    const logo = document.getElementById(id);
+    if (!logo) continue;
+
     logo.hidden = !logoUrl;
     if (logoUrl) {
       logo.onerror = () => { logo.hidden = true; };
